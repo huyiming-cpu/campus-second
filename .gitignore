@@ -1,0 +1,21 @@
+# Java / Maven
+campus-bao/target/
+campus-bao/HELP.md
+*.class
+
+# 前端
+campus-fe/node_modules/
+campus-fe/dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+app.log
