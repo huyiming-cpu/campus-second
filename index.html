@@ -253,25 +253,33 @@
   #dailyPanel .dbar select,#dailyPanel .dbar input[type=text]{padding:8px 12px;border:1px solid var(--line);border-radius:9px;font-size:13px;font-family:inherit;outline:none;background:#fbfcfe;color:var(--txt)}
   #dailyPanel .dbar input[type=text]{min-width:220px}
   #dailyPanel .dbar label{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px;user-select:none}
-  #dailyPanel .day{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden}
-  #dailyPanel .day>h2{padding:12px 16px;font-size:14px;background:#eef3fa;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#22304a;margin:0}
-  #dailyPanel .day>h2 .cnt{font-size:12px;color:var(--sub);font-weight:400}
-  #dailyPanel .day.today>h2{background:#fdeeea;color:#c0392b}
-  #dailyPanel table{border-collapse:collapse;width:100%;font-size:13px;table-layout:auto}
-  #dailyPanel thead th{position:sticky;top:0;background:#f7f9fd;color:#6b7a90;padding:9px 10px;text-align:left;font-size:12px;font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap;z-index:2}
-  #dailyPanel tbody td{padding:10px;border-bottom:1px solid #e4e9f2;vertical-align:top;line-height:1.65}
-  #dailyPanel tbody tr:hover td{background:#f8fafd}
+  #dailyPanel .pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:12px}
+  #dailyPanel .jcard{background:#fff;border:1px solid #e4e9f2;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:7px;cursor:pointer;transition:border-color .15s,transform .15s;position:relative}
+  #dailyPanel .jcard:hover{border-color:#9dbde0;transform:translateY(-2px)}
+  #dailyPanel .jcard.exp{opacity:.55;cursor:default}
+  #dailyPanel .jcard.exp:hover{transform:none;border-color:#e4e9f2}
+  #dailyPanel .jc-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  #dailyPanel .jc-due{margin-left:auto;font-size:11.5px;font-weight:700;color:#c0392b;background:#fdeaea;border-radius:6px;padding:2px 8px;white-space:nowrap}
+  #dailyPanel .jc-due.ok{color:#1e7a4b;background:#eaf3de}
+  #dailyPanel .jc-due.na{color:#6b7a90;background:#eef2f7}
+  #dailyPanel .jc-comp{font-size:14.5px;font-weight:700;color:#22304a;line-height:1.4}
+  #dailyPanel .jc-pos{font-size:12.8px;color:#2f6fb5;line-height:1.5}
+  #dailyPanel .jc-meta{font-size:11.5px;color:#8a94a6;display:flex;gap:8px;flex-wrap:wrap}
+  #dailyPanel .jc-note{font-size:12px;color:#4a5872;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #dailyPanel .jc-foot{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:6px;border-top:1px dashed #e4e9f2}
+  #dailyPanel .jc-go{color:#2f6fb5;font-size:12.5px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+  #dailyPanel .jc-go:hover{text-decoration:underline}
+  #dailyPanel .addbtn{border:1px solid #c9d8ea;background:#f4f8fe;color:#1f4e79;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;white-space:nowrap;font-family:inherit;line-height:1.2;margin-left:auto}
+  #dailyPanel .addbtn:hover{background:#e6f0fb;border-color:#9dbde0}
+  #dailyPanel .addbtn.on{background:#1f4e79;color:#fff;border-color:#1f4e79}
   #dailyPanel .tier{white-space:nowrap;font-weight:700;border-radius:7px;padding:3px 9px;font-size:12px;display:inline-block}
   #dailyPanel .t0{background:#fdeaea;color:#c0392b}
   #dailyPanel .t1{background:#fff4e2;color:#d98324}
   #dailyPanel .t2{background:#eef2f7;color:#5a6b85}
   #dailyPanel .reg{white-space:nowrap;font-weight:700}
   #dailyPanel .rCD{color:#c0392b} #dailyPanel .rXJ{color:#7d3c98} #dailyPanel .rJS{color:#1e7a4b} #dailyPanel .rOT{color:#8a94a6}
-  #dailyPanel .comp{font-weight:700}
-  #dailyPanel .due{font-weight:700;color:#c0392b;white-space:nowrap}
-  #dailyPanel .url{color:#2f6fb5;word-break:break-all;font-size:12px}
-  #dailyPanel .applied{display:inline-block;background:#fff3cd;color:#8a6d3b;border-radius:6px;padding:1px 8px;font-size:11.5px;margin-left:6px;white-space:nowrap}
-  #dailyPanel .dempty{text-align:center;color:var(--sub);padding:26px}
+  #dailyPanel .applied{display:inline-block;background:#fff3cd;color:#8a6d3b;border-radius:6px;padding:1px 8px;font-size:11px;white-space:nowrap}
+  #dailyPanel .dempty{grid-column:1/-1;text-align:center;color:var(--sub);padding:26px}
 
   @media(max-width:900px){
     body{padding:14px 12px 40px}
@@ -351,26 +359,26 @@
 
   <section class="tabpane" id="tDaily">
   <div class="panel" id="dailyPanel">
-    <h2>📡 每日岗位推荐 <span style="font-weight:400;color:var(--sub);font-size:12px" id="dUpd"></span></h2>
+    <h2>📡 每日岗位推荐 · 岗位大池 <span style="font-weight:400;color:var(--sub);font-size:12px" id="dUpd"></span></h2>
     <div class="dkpis">
-      <div class="dkpi"><b id="dk1">0</b><span>今日新增</span></div>
-      <div class="dkpi"><b id="dk2" style="color:#c0392b">0</b><span>🔥 今天必投</span></div>
-      <div class="dkpi"><b id="dk3">0</b><span>近 7 天岗位</span></div>
-      <div class="dkpi"><b id="dk4">0</b><span>其中已投过</span></div>
+      <div class="dkpi"><b id="dk3">0</b><span>池内岗位</span></div>
+      <div class="dkpi"><b id="dk1">0</b><span>今日新入库</span></div>
+      <div class="dkpi"><b id="dk2" style="color:#c0392b">0</b><span>🔥 必投（有效）</span></div>
+      <div class="dkpi"><b id="dk4" style="color:#8a6d3b">0</b><span>与已投重叠</span></div>
     </div>
     <div class="dbar">
       <select id="fDTier"><option value="">全部档位</option></select>
       <select id="fDRegion"><option value="">全部地区</option></select>
       <input id="dq" type="text" placeholder="搜公司 / 岗位 / base / 截止…">
-      <label><input type="checkbox" id="hideDBank" checked> 🚫 隐藏银行（默认勾选）</label>
-      <label><input type="checkbox" id="hideDApplied"> 隐藏已投过的公司</label>
+      <label><input type="checkbox" id="hideDExp" checked> 隐藏已截止</label>
+      <label><input type="checkbox" id="hideDBank" checked> 🚫 隐藏银行</label>
+      <label><input type="checkbox" id="hideDApplied"> 隐藏与已投重叠</label>
     </div>
-    <div id="dDays"></div>
+    <div class="pool" id="dDays"></div>
     <div style="margin-top:10px;padding:10px 14px;background:#eef7f0;border-radius:9px;font-size:12.5px;color:#2c5f46;line-height:1.7">
-      <b>用法：</b>点「＋ 加入工作台」把岗位放进右下角待投清单（可连点多条）→ 点「去确认加入 →」，
-      弹窗里<b>岗位名称自己填</b>（没填的行自动跳过），确认后直接插进投递明细表最前面。
-      每天早上 8 点自动更新、保留最近 7 天；档位 🔴今天必投 → 🟠本周内投 → ⚪可观望；
-      地区优先级 ⭐成都 &gt; ⭐新疆 &gt; ⭐江苏 &gt; 其他地区兜底；取消勾选「隐藏银行」可查看银行备选岗。
+      <b>用法：</b>所有推荐不分日期，全在大池里（去重后）；<b>点卡片任意位置直接打开投递网址</b>（老数据没存链接的会先给你搜索定位到官方报名页，之后每天入库都带官方直链）；
+      点「＋ 加入工作台」把岗位放进右下角待投清单（可连点多条）→ 点「去确认加入 →」，弹窗里<b>岗位名称自己填</b>，确认后直接插进投递明细表。
+      卡片上的绿/红角标 = 截止时间；档位 🔴必投 → 🟠本周内 → ⚪观望；地区优先级 ⭐成都 &gt; ⭐新疆 &gt; ⭐江苏 &gt; 其他地区兜底。
     </div>
   </div>
   </section>
@@ -1213,11 +1221,11 @@ try{ _lastTab = localStorage.getItem(TAB_KEY) || "tTrack"; }catch(e){}
 if(!document.getElementById(_lastTab)) _lastTab = "tTrack";
 showTab(_lastTab);
 
-/* ---------- 一体化：每日岗位推荐面板（数据来自 daily_data.js，与单独推荐页共用购物车） ---------- */
+/* ---------- 一体化：每日岗位推荐面板（岗位大池模式，数据来自 daily_data.js） ---------- */
 (function(){
-  const DAYS = (typeof DAILY_DAYS !== "undefined") ? DAILY_DAYS : [];
+  const JOBS  = (typeof DAILY_JOBS   !== "undefined") ? DAILY_JOBS   : [];
   const APPLIED = (typeof DAILY_APPLIED !== "undefined") ? DAILY_APPLIED : [];
-  const META = (typeof DAILY_META !== "undefined") ? DAILY_META : {updated:"", kpi:{today:0,hot:0,total:0,applied:0}};
+  const META  = (typeof DAILY_META   !== "undefined") ? DAILY_META   : {updated:"", kpi:{total:0,active:0,today:0,hot:0,applied:0}};
   const D$ = s => document.querySelector(s);
   const dEsc = s => String(s==null?"":s).replace(/[&<>"]/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
   const dNorm = s => String(s==null?"":s).toLowerCase().replace(/\s+/g,"");
@@ -1229,21 +1237,21 @@ showTab(_lastTab);
     return APPLIED.some(a => { const b = dNorm(a); return b && (b.includes(c) || c.includes(b)); });
   };
 
-  if(!DAYS.length){
+  if(!JOBS.length){
     D$("#dUpd").textContent = "暂无数据（daily_data.js 未生成）";
     return;
   }
-  D$("#dUpd").textContent = "更新至 " + META.updated + " · 每天早上 8 点自动刷新";
+  D$("#dUpd").textContent = "更新至 " + META.updated + " · 每天早上 8 点自动补新岗进池";
   D$("#dk1").textContent = META.kpi.today;
   D$("#dk2").textContent = META.kpi.hot;
-  D$("#dk3").textContent = META.kpi.total;
+  D$("#dk3").textContent = META.kpi.total + "（有效 " + META.kpi.active + "）";
   D$("#dk4").textContent = META.kpi.applied;
   const tabBadge = document.getElementById("tabDailyN");
-  if(tabBadge) tabBadge.textContent = "· 今日 " + META.kpi.today;
+  if(tabBadge) tabBadge.textContent = "· 池内 " + META.kpi.active;
 
   function buildDailyFilters(){
-    const tiers = [...new Set(DAYS.flatMap(d=>d.jobs.map(j=>j.tier)).filter(Boolean))];
-    const regions = ["⭐ 成都","⭐ 新疆","⭐ 江苏","其他地区"].filter(r => DAYS.some(d=>d.jobs.some(j=>j.region===r)));
+    const tiers = [...new Set(JOBS.map(j=>j.tier).filter(Boolean))];
+    const regions = ["⭐ 成都","⭐ 新疆","⭐ 江苏","其他地区"].filter(r => JOBS.some(j=>j.region===r));
     const keep = (sel, arr, label) => {
       const cur = sel.value;
       sel.innerHTML = `<option value="">${label}</option>` + arr.map(v=>`<option${cur===v?" selected":""}>${v}</option>`).join("");
@@ -1254,45 +1262,36 @@ showTab(_lastTab);
 
   function renderDaily(){
     const ft = D$("#fDTier").value, fr = D$("#fDRegion").value;
-    const q = dNorm(D$("#dq").value), hideA = D$("#hideDApplied").checked, hideB = D$("#hideDBank").checked;
-    const isToday = DAYS.length ? DAYS[DAYS.length-1].date : "";
-    D$("#dDays").innerHTML = DAYS.map((d, di) => {
-      const rows = d.jobs.map((j, ji) => ({j, ji}))
-        .filter(({j}) => {
-          if (ft && j.tier !== ft) return false;
-          if (fr && j.region !== fr) return false;
-          if (hideA && isApplied(j.company)) return false;
-          if (hideB && isBank(j)) return false;
-          if (q && !dNorm([j.company,j.position,j.region,j.base,j.due,j.note,j.channel].join("|")).includes(q)) return false;
-          return true;
-        });
-      if (!rows.length) return "";
-      const tCls = j => j.tier==="🔥 今天必投" ? "t0" : (j.tier==="⏰ 本周内投" ? "t1" : "t2");
-      const body = rows.map(({j,ji}) => `
-        <tr>
-          <td><span class="tier ${tCls(j)}">${dEsc(j.tier)}</span></td>
-          <td><span class="comp">${dEsc(j.company)}</span>${isApplied(j.company)?'<span class="applied">⚠️ 已投过</span>':""}</td>
-          <td>${dEsc(j.position)}</td>
-          <td><span class="reg ${REG_CLS[j.region]||"rOT"}">${dEsc(j.region)}</span></td>
-          <td>${dEsc(j.base)}</td>
-          <td><span class="due">${dEsc(j.due)}</span></td>
-          <td class="url">${dEsc(j.channel)}</td>
-          <td class="note">${dEsc(j.note)}</td>
-          <td><button class="addbtn" data-di="${di}" data-ji="${ji}" title="加入投递明细">＋ 加入工作台</button></td>
-        </tr>`).join("");
-      const dateTxt = d.date + (d.date===isToday ? "（今天）" : "");
-      return `<div class="day${d.date===isToday?" today":""}">
-        <h2>📅 ${dEsc(dateTxt)} <span class="cnt">${rows.length} 个岗位</span></h2>
-        <div class="tablebox" style="max-height:66vh"><table>
-          <thead><tr><th>档位</th><th>公司</th><th>岗位</th><th>地区</th><th>base</th><th>网申截止</th><th>渠道</th><th>点评</th><th>操作</th></tr></thead>
-          <tbody>${body || '<tr><td colspan="9" class="dempty">没有匹配的岗位</td></tr>'}</tbody>
-        </table></div>
+    const q = dNorm(D$("#dq").value);
+    const hideA = D$("#hideDApplied").checked, hideB = D$("#hideDBank").checked, hideE = D$("#hideDExp").checked;
+    const rows = JOBS.map((j, ji) => ({j, ji})).filter(({j}) => {
+      if (ft && j.tier !== ft) return false;
+      if (fr && j.region !== fr) return false;
+      if (hideE && j.exp) return false;
+      if (hideA && isApplied(j.company)) return false;
+      if (hideB && isBank(j)) return false;
+      if (q && !dNorm([j.company,j.position,j.region,j.base,j.due,j.note,j.channel].join("|")).includes(q)) return false;
+      return true;
+    });
+    const tCls = j => j.tier==="🔥 今天必投" ? "t0" : (j.tier==="⏰ 本周内投" ? "t1" : "t2");
+    D$("#dDays").innerHTML = rows.map(({j, ji}) => {
+      const dueCls = j.exp ? "" : (/[12]\d{3}[-/.]/.test(j.due||"") ? "ok" : "na");
+      const dueTxt = j.exp ? "⚠️ 已截止" : (j.due || "招满即止");
+      const appliedBadge = isApplied(j.company) ? '<span class="applied">⚠️ 已投过</span>' : "";
+      return `
+      <div class="jcard${j.exp?" exp":""}" data-ji="${ji}" title="${dEsc(j.company + " · " + j.position)}　点击打开投递网址">
+        <div class="jc-top"><span class="tier ${tCls(j)}">${dEsc(j.tier)}</span><span class="jc-due ${dueCls}">${dEsc(dueTxt)}</span></div>
+        <div class="jc-comp">${dEsc(j.company)}${appliedBadge}</div>
+        <div class="jc-pos">${dEsc(j.position)}</div>
+        <div class="jc-meta"><span class="reg ${REG_CLS[j.region]||"rOT"}">${dEsc(j.region)}</span><span>📍 ${dEsc(j.base||"—")}</span></div>
+        <div class="jc-note">${dEsc(j.note)}</div>
+        <div class="jc-foot"><a class="jc-go" href="${dEsc(j.url||"")}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🔗 投递网址 ↗</a><button class="addbtn" data-ji="${ji}">＋</button></div>
       </div>`;
-    }).join("") || '<div class="day"><div class="dempty">没有匹配的岗位</div></div>';
+    }).join("") || '<div class="dempty">没有匹配的岗位</div>';
     paintDCart();
   }
 
-  /* 待投清单（购物车）：键与单独推荐页一致，两边选中状态互通 */
+  /* 待投清单（购物车） */
   const CART_KEY = "daily_job_cart_v1";
   let CART = [];
   try{ const raw = localStorage.getItem(CART_KEY); CART = raw ? JSON.parse(raw) : []; }catch(e){ CART = []; }
@@ -1306,29 +1305,31 @@ showTab(_lastTab);
     bar.classList.toggle("hide", CART.length === 0);
     const set = new Set(CART.map(cartKey));
     document.querySelectorAll("#dailyPanel .addbtn").forEach(b=>{
-      const di = +b.dataset.di, ji = +b.dataset.ji;
-      const j = (DAYS[di] && DAYS[di].jobs[ji]) || null;
+      const j = JOBS[+b.dataset.ji] || null;
       const on = !!(j && set.has(cartKey(j)));
       b.classList.toggle("on", on);
-      b.textContent = on ? "✓ 已加入" : "＋ 加入工作台";
+      b.textContent = on ? "✓" : "＋";
     });
   }
 
   document.getElementById("dDays").addEventListener("click", e=>{
+    if(e.target.closest(".jc-go")) return;   /* 链接自己跳 */
     const b = e.target.closest(".addbtn");
-    if(!b) return;
-    const di = +b.dataset.di, ji = +b.dataset.ji;
-    const day = DAYS[di]; if(!day) return;
-    const j = day.jobs[ji]; if(!j) return;
-    const k = cartKey(j);
-    const i = CART.findIndex(c => cartKey(c) === k);
-    if(i >= 0){
-      CART.splice(i,1); saveCart(); paintDCart(); toast("已移出待加入清单"); return;
+    const card = e.target.closest(".jcard");
+    if(!card) return;
+    const j = JOBS[+card.dataset.ji]; if(!j) return;
+    if(b){   /* 加入/移出购物车 */
+      const k = cartKey(j);
+      const i = CART.findIndex(c => cartKey(c) === k);
+      if(i >= 0){ CART.splice(i,1); saveCart(); paintDCart(); toast("已移出待加入清单"); return; }
+      CART.push({ tier:j.tier, company:j.company, position:j.position, region:j.region,
+                  base:j.base, due:j.due, channel:j.channel, note:j.note, date:j.added||"" });
+      saveCart(); paintDCart();
+      toast("已加入待投清单（" + CART.length + " 条）→ 点右下角「去确认加入」");
+      return;
     }
-    CART.push({ tier:j.tier, company:j.company, position:j.position, region:j.region,
-                base:j.base, due:j.due, channel:j.channel, note:j.note, date:day.date });
-    saveCart(); paintDCart();
-    toast("已加入待投清单（" + CART.length + " 条）→ 点右下角「去确认加入」");
+    /* 点卡片其他位置 = 打开投递网址 */
+    if(!j.exp && j.url) window.open(j.url, "_blank", "noopener");
   });
 
   let fromCart = false;
@@ -1353,8 +1354,7 @@ showTab(_lastTab);
 
   ["fDTier","fDRegion"].forEach(id => D$("#"+id).addEventListener("change", renderDaily));
   D$("#dq").addEventListener("input", renderDaily);
-  D$("#hideDApplied").addEventListener("change", renderDaily);
-  D$("#hideDBank").addEventListener("change", renderDaily);
+  ["hideDApplied","hideDBank","hideDExp"].forEach(id => D$("#"+id).addEventListener("change", renderDaily));
 
   buildDailyFilters(); renderDaily();
 })();
