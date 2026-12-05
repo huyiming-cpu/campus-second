@@ -835,12 +835,12 @@ function stamp(iso){
 
 /* ---------- toast ---------- */
 let toastTimer=null;
-function toast(msg, kind){
+function toast(msg, kind, ms){
   const t=$("#toast");
   t.textContent=msg;
   t.className="show"+(kind?" "+kind:"");
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>t.className="", 2000);
+  toastTimer=setTimeout(()=>t.className="", ms || 2000);
 }
 
 /* ---------- 筛选器初始化（依据当前 DATA） ---------- */
@@ -1362,7 +1362,7 @@ showTab(_lastTab);
     const q = dNorm(D$("#dq").value);
     const hideA = D$("#hideDApplied").checked, hideB = D$("#hideDBank").checked, hideE = D$("#hideDExp").checked;
     const rows = JOBS.map((j, ji) => ({j, ji})).filter(({j}) => {
-      if (HIDDEN_JOBS.has(hidKey(j))) return false;
+      if (HIDDEN_JOBS.has(hidKey(j)) || HIDDEN_JOBS.has(hidCompKey(j))) return false;
       if (ft && j.tier !== ft) return false;
       if (fr && j.region !== fr) return false;
       if (hideE && j.exp) return false;
@@ -1384,7 +1384,7 @@ showTab(_lastTab);
         <div class="jc-pos">${dEsc(j.position)}</div>
         <div class="jc-meta"><span class="reg ${REG_CLS[j.region]||"rOT"}">${dEsc(j.region)}</span><span>📍 ${dEsc(j.base||"—")}</span></div>
         <div class="jc-note">${dEsc(j.note)}</div>
-        <div class="jc-foot"><a class="jc-go ${L.kind}" href="${dEsc(L.href)}" target="_blank" rel="noopener" title="${dEsc(L.tip)}" onclick="event.stopPropagation()">${L.label} ↗</a><button class="addbtn" data-ji="${ji}">＋</button><button class="delbtn" data-ji="${ji}" title="移除这一条（点筛选栏可恢复）；想让整家公司以后都不再推荐，把它加进投递明细就行">✕</button></div>
+        <div class="jc-foot"><a class="jc-go ${L.kind}" href="${dEsc(L.href)}" target="_blank" rel="noopener" title="${dEsc(L.tip)}" onclick="event.stopPropagation()">${L.label} ↗</a><button class="addbtn" data-ji="${ji}">＋</button><button class="delbtn" data-ji="${ji}" title="点一下 = 移除这一条；按住 Shift 点 = 整家公司以后都不再推荐">✕</button></div>
       </div>`;
     }).join("") || '<div class="dempty">没有匹配的岗位</div>';
     paintDCart();
@@ -1396,6 +1396,7 @@ showTab(_lastTab);
 
   /* ---- 从池里移除 / 恢复 ---- */
   const hidKey = j => (j.company || "").trim() + "|" + (j.position || "").trim();
+  const hidCompKey = j => (j.company || "").trim() + "|||*";   // 整家公司屏蔽
   function persistHidden(push){
     try{ localStorage.setItem(HIDDEN_KEY, JSON.stringify([...HIDDEN_JOBS])); }catch(e){}
     paintHidden();
@@ -1408,11 +1409,18 @@ showTab(_lastTab);
     num.textContent = HIDDEN_JOBS.size;
     wrap.style.display = HIDDEN_JOBS.size ? "" : "none";
   }
-  function hideJob(j){
-    HIDDEN_JOBS.add(hidKey(j));
-    persistHidden(true);
-    renderDaily();
-    toast("已从池里移除（筛选栏可恢复）");
+  function hideJob(j, wholeCompany){
+    if(wholeCompany){
+      HIDDEN_JOBS.add(hidCompKey(j));
+      persistHidden(true);
+      renderDaily();
+      toast("已屏蔽「" + (j.company || "") + "」整家公司，以后不再推荐");
+    }else{
+      HIDDEN_JOBS.add(hidKey(j));
+      persistHidden(true);
+      renderDaily();
+      toast("已移除这一条（按住 Shift 点叉 = 整家公司都不再推荐）", "", 3200);
+    }
   }
   window.__applyHidden = list => {
     (list || []).forEach(k => HIDDEN_JOBS.add(k));
@@ -1460,7 +1468,7 @@ showTab(_lastTab);
     const card = e.target.closest(".jcard");
     if(!card) return;
     const j = JOBS[+card.dataset.ji]; if(!j) return;
-    if(del){ hideJob(j); return; }
+    if(del){ hideJob(j, !!e.shiftKey); return; }
     if(b){   /* 加入/移出购物车 */
       const k = cartKey(j);
       const i = CART.findIndex(c => cartKey(c) === k);
