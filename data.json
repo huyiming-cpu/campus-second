@@ -1,7 +1,23 @@
 {
  "title": "2027 届校招投递进度跟踪表",
- "updated": "2026-12-06T00:27:07+08:00",
+ "updated": "2026-12-06T00:34:27+08:00",
  "items": [
+  {
+   "rid": "323",
+   "idx": 1,
+   "date": "12.6",
+   "company": "海大集团",
+   "industry": "",
+   "channel": "givemeoc.com 登录后可见",
+   "position": "数据治理",
+   "ptype": "产品",
+   "priority": "A",
+   "progress": "已投递",
+   "node": "",
+   "deadline": "招满为止",
+   "note": "推荐岗位：IT产品助理、产品线管培生、技术服务工程师｜招满为止｜base 全国｜渠道：givemeoc.com 登录后可见",
+   "_m": "2026-12-05T16:34:24.708Z"
+  },
   {
    "rid": "322",
    "idx": 1,
