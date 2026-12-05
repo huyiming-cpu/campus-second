@@ -315,7 +315,7 @@
       <h1>2027 届应届生 · 校招投递工作台</h1>
       <div class="meta">共 <b id="mComp">-</b> 家公司 / <b id="mPos">-</b> 个岗位　·　上次修改 <span id="mUpd">-</span>　·　<span id="mDirty"></span>　<span id="mCloud" class="cloudchip">☁️ …</span></div>
     </div>
-    <div class="stamp">一体化工作台 · 点击任意单元格即可编辑</div>
+    <div class="stamp">一体化工作台 · 点击单元格即可编辑 · 每分钟自动同步</div>
   </header>
 
   <nav class="tabs" id="tabs">
@@ -1275,6 +1275,7 @@ showTab(_lastTab);
 
 
   /* ---- 投递链接分级：直达 / 官网域名 / 搜索兜底 ---- */
+  let LINK_MAP = {};   // links.json：人工/程序核对过的官方入口，优先于岗位自带 url
   const BAD_URL = u => {
     const s = String(u || "").trim();
     if(!s) return true;
@@ -1286,6 +1287,16 @@ showTab(_lastTab);
   };
   const DOMAIN_RE = /\b((?:[a-z0-9][a-z0-9\-]{0,30}\.)+(?:com|cn|net|org|top|xyz|io|cc|vip|com\.cn))\b/i;
   function jobLink(j){
+    const hit = LINK_MAP[String(j.company || "").trim()];
+    if(hit && hit.url){
+      const kind = (hit.kind === "direct") ? "direct" : "official";
+      return {
+        href: hit.url,
+        kind: kind,
+        label: kind === "direct" ? "🔗 直达投递" : "🏢 企业官网",
+        tip: hit.note || (kind === "direct" ? "已核对的官方投递页" : "已核对的招聘首页")
+      };
+    }
     const u = String(j.url || "").trim();
     if(!BAD_URL(u)) return {href:u, kind:"direct", label:"🔗 直达投递", tip:"直达投递页面"};
     for(const fld of ["channel", "note"]){
@@ -1352,6 +1363,8 @@ showTab(_lastTab);
     }).join("") || '<div class="dempty">没有匹配的岗位</div>';
     paintDCart();
   }
+
+  window.__setJobLinks = m => { LINK_MAP = (m && typeof m === "object") ? m : {}; renderDaily(); };
 
   /* 待投清单（购物车） */
   const CART_KEY = "daily_job_cart_v1";
@@ -1548,6 +1561,8 @@ document.getElementById("cloudNow").onclick = async ()=>{
 };
 document.getElementById("btnCloud").onclick = openCloud;
 
+const fmtUpd = s => { const v = String(s||""); const m = v.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/); return m ? (m[1] + " " + m[2]) : v; };
+
 /* ---------- 启动：先读云端，再合并本机改动 ---------- */
 (async function boot(){
   let base = JSON.parse(JSON.stringify(ORIGIN));
@@ -1582,7 +1597,7 @@ document.getElementById("btnCloud").onclick = openCloud;
   buildFilters(); buildChips();
   $("#mComp").textContent = new Set(DATA.map(x=>x.company)).size;
   $("#mPos").textContent = DATA.length;
-  $("#mUpd").textContent = baseUpd + (dirty ? "（含本机新增）" : "");
+  $("#mUpd").textContent = fmtUpd(baseUpd) + (dirty ? "（含本机新增）" : "");
   ["#q","#fInd","#fSta","#fCity"].forEach(s=>{
     $(s).addEventListener("input", render);
     $(s).addEventListener("change", render);
@@ -1594,6 +1609,60 @@ document.getElementById("btnCloud").onclick = openCloud;
   if(_incoming.length) openInbox(_incoming);
   paintCloud();
   if(dirty && getToken()) scheduleCloudPush(3000);
+
+  /* ---------- 自动更新 ---------- */
+  // 1) 已核对的官方投递入口
+  fetch("./links.json?t=" + Date.now(), {cache:"no-store"})
+    .then(r => r.ok ? r.json() : null)
+    .then(o => { if(o && window.__setJobLinks) window.__setJobLinks(o); })
+    .catch(()=>{});
+
+  // 2) 投递明细：每分钟静默拉一次 data.json
+  async function autoPullRecords(){
+    if(document.hidden) return;
+    try{
+      const c = await fetchCloudData();
+      if(!c || !c.items || !c.items.length) return;
+      const stamp = c.items.length + "@" + (c.updated || "");
+      if(stamp === SRC_STAMP) return;
+      if(dirty){                       // 本机有未同步改动：推上去，别被覆盖
+        if(getToken()) scheduleCloudPush(1200);
+        return;
+      }
+      SRC_STAMP = stamp;
+      UPD = c.updated || UPD;
+      DATA = c.items;
+      window.__baseData = JSON.stringify(c.items);
+      buildFilters(); buildChips(); kpis(); render();
+      $("#mComp").textContent = new Set(DATA.map(x=>x.company)).size;
+      $("#mPos").textContent = DATA.length;
+      $("#mUpd").textContent = fmtUpd(UPD);
+      if(c.updated && /\d{2}:\d{2}/.test(c.updated)) cloudAt = c.updated.slice(11, 16);
+      cloudStatus = getToken() ? "saved" : "notoken";
+      renderDirty(); paintCloud();
+      toast("☁️ 已自动同步最新投递数据（" + c.items.length + " 条）");
+    }catch(e){ /* 网络抖动忽略 */ }
+  }
+  setInterval(autoPullRecords, 60000);
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) autoPullRecords(); });
+
+  // 3) 岗位池：每 3 分钟看 daily_data.js 有没有新版本，有就整页刷新
+  let poolStamp = (typeof DAILY_META !== "undefined" && DAILY_META && DAILY_META.updated) || "";
+  setInterval(async ()=>{
+    if(document.hidden || !poolStamp) return;
+    try{
+      const r = await fetch("./daily_data.js?t=" + Date.now(), {cache:"no-store"});
+      if(!r.ok) return;
+      const txt = await r.text();
+      const m = txt.match(/const DAILY_META\s*=\s*(\{[\s\S]*?\});/);
+      if(!m) return;
+      const meta = JSON.parse(m[1]);
+      if(meta && meta.updated && meta.updated !== poolStamp && !dirty){
+        toast("📡 岗位池已更新，正在刷新…");
+        setTimeout(()=>location.reload(), 1500);
+      }
+    }catch(e){}
+  }, 180000);
 })();
 
 window.addEventListener("beforeunload", e=>{
