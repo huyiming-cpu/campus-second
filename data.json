@@ -1,7 +1,23 @@
 {
  "title": "2027 届校招投递进度跟踪表",
- "updated": "2026-12-06T00:17:52+08:00",
+ "updated": "2026-12-06T00:20:22+08:00",
  "items": [
+  {
+   "rid": "321",
+   "idx": 1,
+   "date": "12.6",
+   "company": "佛山市青松科技",
+   "industry": "",
+   "channel": "givemeoc.com 登录后可见",
+   "position": "储备干部",
+   "ptype": "测试",
+   "priority": "A",
+   "progress": "已投递",
+   "node": "",
+   "deadline": "招满为止",
+   "note": "推荐岗位：售前工程师、软件工程师、嵌入式研发/测试工程师｜招满为止｜base 佛山｜渠道：givemeoc.com 登录后可见",
+   "_m": "2026-12-05T16:20:19.465Z"
+  },
   {
    "rid": "320",
    "idx": 1,
