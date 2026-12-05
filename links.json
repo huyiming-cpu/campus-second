@@ -603,5 +603,35 @@
   "url": "https://www.qualtech.com.cn/zh/careers",
   "kind": "official",
   "note": "官网招聘页 · 自动核对"
+ },
+ "中兴微电子": {
+  "url": "https://www.sanechips.com.cn",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "南方投资集团": {
+  "url": "https://www.gznftz.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "合景悠活集团": {
+  "url": "https://kwgliving.m.zhiye.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "广东省建筑设计研究院集团": {
+  "url": "https://www.gdadri.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "心田花开": {
+  "url": "https://www.xintianhuakai.cn",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "杭州市交通规划设计研究院": {
+  "url": "https://tb.hangzhou.gov.cn",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
  }
 }
