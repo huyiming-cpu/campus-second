@@ -1,7 +1,23 @@
 {
  "title": "2027 届校招投递进度跟踪表",
- "updated": "2026-12-05T15:52:34+08:00",
+ "updated": "2026-12-05T15:58:27+08:00",
  "items": [
+  {
+   "rid": "314",
+   "idx": 1,
+   "date": "12.5",
+   "company": "",
+   "industry": "",
+   "channel": "企业官网",
+   "position": "",
+   "ptype": "",
+   "priority": "B",
+   "progress": "已投递",
+   "node": "",
+   "deadline": "",
+   "note": "",
+   "_m": "2026-12-05T07:58:25.439Z"
+  },
   {
    "rid": "313",
    "idx": 1,
