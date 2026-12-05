@@ -1,7 +1,55 @@
 {
  "title": "2027 届校招投递进度跟踪表",
- "updated": "2026-12-04T15:21:16+08:00",
+ "updated": "2026-12-05T15:58:53+08:00",
  "items": [
+  {
+   "rid": "314",
+   "idx": 1,
+   "date": "12.5",
+   "company": "常宝股份",
+   "industry": "",
+   "channel": "企业官网",
+   "position": "智能制造",
+   "ptype": "",
+   "priority": "B",
+   "progress": "已投递",
+   "node": "",
+   "deadline": "",
+   "note": "",
+   "_m": "2026-12-05T07:58:50.697Z"
+  },
+  {
+   "rid": "313",
+   "idx": 1,
+   "date": "12.4",
+   "company": "富特科技",
+   "industry": "",
+   "channel": "企业官网",
+   "position": "售前技术支持",
+   "ptype": "",
+   "priority": "B",
+   "progress": "已投递",
+   "node": "",
+   "deadline": "",
+   "note": "",
+   "_m": "2026-12-04T08:24:11.079Z"
+  },
+  {
+   "rid": "312",
+   "idx": 1,
+   "date": "12.4",
+   "company": "优贝科技",
+   "industry": "",
+   "channel": "企业官网",
+   "position": "AI技术类",
+   "ptype": "",
+   "priority": "B",
+   "progress": "已投递",
+   "node": "",
+   "deadline": "",
+   "note": "",
+   "_m": "2026-12-04T08:10:14.757Z"
+  },
   {
    "rid": "39",
    "idx": 64,
@@ -308,11 +356,11 @@
    "position": "AI产品经理",
    "ptype": "",
    "priority": "B",
-   "progress": "已投递",
+   "progress": "已拒绝",
    "node": "",
    "deadline": "",
    "note": "",
-   "_m": "2026-12-03T07:24:01.813Z"
+   "_m": "2026-12-05T07:52:32.179Z"
   },
   {
    "rid": "297",
