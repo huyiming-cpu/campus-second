@@ -255,6 +255,10 @@
   #dailyPanel .dbar label{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px;user-select:none}
   #dailyPanel .pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:12px}
   #dailyPanel .jcard{background:#fff;border:1px solid #e4e9f2;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:7px;cursor:pointer;transition:border-color .15s,transform .15s;position:relative}
+  #dailyPanel .delbtn{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:#fff;color:#9aa7b8;
+    font-size:13px;line-height:1;padding:0;cursor:pointer;flex:none}
+  #dailyPanel .delbtn:hover{background:#fdecec;color:#c0392b;border-color:#f3c2c2}
+  #dHiddenRestore{color:#1f4e79;text-decoration:none;border-bottom:1px dashed #9db6cf}
   #dailyPanel .jcard:hover{border-color:#9dbde0;transform:translateY(-2px)}
   #dailyPanel .jcard.exp{opacity:.55;cursor:default}
   #dailyPanel .jcard.exp:hover{transform:none;border-color:#e4e9f2}
@@ -393,6 +397,10 @@
       <label><input type="checkbox" id="hideDExp" checked> 隐藏已截止</label>
       <label><input type="checkbox" id="hideDBank" checked> 🚫 隐藏银行</label>
       <label><input type="checkbox" id="hideDApplied"> 隐藏与已投重叠</label>
+      <span id="dHiddenWrap" style="display:none;font-size:12px;color:#8a6d3b">
+        <a href="javascript:void(0)" id="dHiddenRestore">已隐藏 <b id="dHiddenN">0</b> 条 · 点此恢复</a>
+      </span>
+      <button class="btn" id="dRefresh" style="margin-left:auto;padding:4px 10px;font-size:12px">🔄 检查更新</button>
     </div>
     <div class="pool" id="dDays"></div>
     <div style="margin-top:10px;padding:10px 14px;background:#eef7f0;border-radius:9px;font-size:12.5px;color:#2c5f46;line-height:1.7">
@@ -769,6 +777,9 @@ function progOptions(cur){
 
 /* ---------- 状态 ---------- */
 let DATA = [];            // 当前数据
+const HIDDEN_KEY = "campus2027_hidden_jobs";
+let HIDDEN_JOBS = new Set();
+try{ (JSON.parse(localStorage.getItem(HIDDEN_KEY) || "[]") || []).forEach(k => HIDDEN_JOBS.add(k)); }catch(e){}
 let dirty = false;        // 是否有未导出的改动
 const undoStack = [];     // 撤销栈（存 JSON 快照）
 
@@ -1313,7 +1324,12 @@ showTab(_lastTab);
     D$("#dUpd").textContent = "暂无数据（daily_data.js 未生成）";
     return;
   }
-  D$("#dUpd").textContent = "更新至 " + META.updated + " · 每天早上 8 点自动补新岗进池";
+  (function(){
+    let tip = "更新至 " + META.updated + " · 每天早上 8 点自动补新岗进池";
+    const d0 = Date.parse(String(META.updated || "") + "T00:00:00");
+    if(d0){ const days = Math.floor((Date.now() - d0) / 86400000); if(days >= 2) tip += " · ⚠️ 已 " + days + " 天没更新，记得让 WorkBuddy 跑一次"; }
+    D$("#dUpd").textContent = tip;
+  })();
   D$("#dk1").textContent = META.kpi.today;
   D$("#dk2").textContent = META.kpi.hot;
   D$("#dk3").textContent = META.kpi.total + "（有效 " + META.kpi.active + "）";
@@ -1337,6 +1353,7 @@ showTab(_lastTab);
     const q = dNorm(D$("#dq").value);
     const hideA = D$("#hideDApplied").checked, hideB = D$("#hideDBank").checked, hideE = D$("#hideDExp").checked;
     const rows = JOBS.map((j, ji) => ({j, ji})).filter(({j}) => {
+      if (HIDDEN_JOBS.has(hidKey(j))) return false;
       if (ft && j.tier !== ft) return false;
       if (fr && j.region !== fr) return false;
       if (hideE && j.exp) return false;
@@ -1358,13 +1375,51 @@ showTab(_lastTab);
         <div class="jc-pos">${dEsc(j.position)}</div>
         <div class="jc-meta"><span class="reg ${REG_CLS[j.region]||"rOT"}">${dEsc(j.region)}</span><span>📍 ${dEsc(j.base||"—")}</span></div>
         <div class="jc-note">${dEsc(j.note)}</div>
-        <div class="jc-foot"><a class="jc-go ${L.kind}" href="${dEsc(L.href)}" target="_blank" rel="noopener" title="${dEsc(L.tip)}" onclick="event.stopPropagation()">${L.label} ↗</a><button class="addbtn" data-ji="${ji}">＋</button></div>
+        <div class="jc-foot"><a class="jc-go ${L.kind}" href="${dEsc(L.href)}" target="_blank" rel="noopener" title="${dEsc(L.tip)}" onclick="event.stopPropagation()">${L.label} ↗</a><button class="addbtn" data-ji="${ji}">＋</button><button class="delbtn" data-ji="${ji}" title="从池里移除（可在筛选栏恢复）">✕</button></div>
       </div>`;
     }).join("") || '<div class="dempty">没有匹配的岗位</div>';
     paintDCart();
   }
 
   window.__setJobLinks = m => { LINK_MAP = (m && typeof m === "object") ? m : {}; renderDaily(); };
+
+  /* ---- 从池里移除 / 恢复 ---- */
+  const hidKey = j => (j.company || "").trim() + "|" + (j.position || "").trim();
+  function persistHidden(push){
+    try{ localStorage.setItem(HIDDEN_KEY, JSON.stringify([...HIDDEN_JOBS])); }catch(e){}
+    paintHidden();
+    if(push) scheduleCloudPush(1200);
+  }
+  function paintHidden(){
+    const wrap = document.getElementById("dHiddenWrap");
+    const num = document.getElementById("dHiddenN");
+    if(!wrap || !num) return;
+    num.textContent = HIDDEN_JOBS.size;
+    wrap.style.display = HIDDEN_JOBS.size ? "" : "none";
+  }
+  function hideJob(j){
+    HIDDEN_JOBS.add(hidKey(j));
+    persistHidden(true);
+    renderDaily();
+    toast("已从池里移除（筛选栏可恢复）");
+  }
+  window.__applyHidden = list => {
+    (list || []).forEach(k => HIDDEN_JOBS.add(k));
+    persistHidden(false);
+    renderDaily();
+  };
+  document.getElementById("dHiddenRestore").onclick = () => {
+    if(!HIDDEN_JOBS.size) return;
+    const n = HIDDEN_JOBS.size;
+    HIDDEN_JOBS.clear();
+    persistHidden(true);
+    renderDaily();
+    toast("已恢复 " + n + " 条岗位");
+  };
+  document.getElementById("dRefresh").onclick = () => {
+    location.href = location.pathname + "?t=" + Date.now();
+  };
+  paintHidden();
 
   /* 待投清单（购物车） */
   const CART_KEY = "daily_job_cart_v1";
@@ -1389,10 +1444,12 @@ showTab(_lastTab);
 
   document.getElementById("dDays").addEventListener("click", e=>{
     if(e.target.closest(".jc-go")) return;   /* 链接自己跳 */
+    const del = e.target.closest(".delbtn");
     const b = e.target.closest(".addbtn");
     const card = e.target.closest(".jcard");
     if(!card) return;
     const j = JOBS[+card.dataset.ji]; if(!j) return;
+    if(del){ hideJob(j); return; }
     if(b){   /* 加入/移出购物车 */
       const k = cartKey(j);
       const i = CART.findIndex(c => cartKey(c) === k);
@@ -1490,7 +1547,8 @@ async function fetchCloudData(){
   if(!r.ok) throw new Error("HTTP " + r.status);
   const j = await r.json();
   const list = Array.isArray(j) ? j : (j && j.items) || [];
-  return {items:list, updated:(j && j.updated) || ""};
+  const hidden = (j && Array.isArray(j.hidden)) ? j.hidden : [];
+  return {items:list, updated:(j && j.updated) || "", hidden:hidden};
 }
 async function pushCloud(){
   const token = getToken();
@@ -1499,7 +1557,7 @@ async function pushCloud(){
   cloudStatus = "saving"; cloudMsg = ""; paintCloud();
   try{
     const updated = nowStamp();
-    const payload = JSON.stringify({title:"2027 届校招投递进度跟踪表", updated:updated, items:DATA}, null, 1);
+    const payload = JSON.stringify({title:"2027 届校招投递进度跟踪表", updated:updated, items:DATA, hidden:[...HIDDEN_JOBS]}, null, 1);
     let sha = null;
     const hr = await fetch(CLOUD_API + "?ref=" + encodeURIComponent(CLOUD.branch) + "&t=" + Date.now(),
       {headers:{Authorization:"Bearer " + token, Accept:"application/vnd.github+json"}});
@@ -1568,10 +1626,12 @@ const fmtUpd = s => { const v = String(s||""); const m = v.match(/^(\d{4}-\d{2}-
   let base = JSON.parse(JSON.stringify(ORIGIN));
   let baseUpd = UPD;
   let cloudOK = false;
+  let cloudHidden = [];
   paintCloud();
   try{
     const c = await fetchCloudData();
     if(c && c.items && c.items.length){ base = c.items; baseUpd = c.updated || baseUpd; cloudOK = true; }
+    if(c && Array.isArray(c.hidden) && c.hidden.length) cloudHidden = c.hidden;
   }catch(e){ console.warn("[cloud] 读取 data.json 失败，使用内置数据", e); }
 
   SRC_STAMP = base.length + "@" + baseUpd;
@@ -1608,6 +1668,7 @@ const fmtUpd = s => { const v = String(s||""); const m = v.match(/^(\d{4}-\d{2}-
   const _incoming = readInbox();
   if(_incoming.length) openInbox(_incoming);
   paintCloud();
+  if(cloudHidden.length && window.__applyHidden) window.__applyHidden(cloudHidden);
   if(dirty && getToken()) scheduleCloudPush(3000);
 
   /* ---------- 自动更新 ---------- */
@@ -1637,6 +1698,7 @@ const fmtUpd = s => { const v = String(s||""); const m = v.match(/^(\d{4}-\d{2}-
       $("#mComp").textContent = new Set(DATA.map(x=>x.company)).size;
       $("#mPos").textContent = DATA.length;
       $("#mUpd").textContent = fmtUpd(UPD);
+      if(c.hidden && c.hidden.length && window.__applyHidden) window.__applyHidden(c.hidden);
       if(c.updated && /\d{2}:\d{2}/.test(c.updated)) cloudAt = c.updated.slice(11, 16);
       cloudStatus = getToken() ? "saved" : "notoken";
       renderDirty(); paintCloud();
