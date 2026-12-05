@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -396,7 +396,7 @@
       <input id="dq" type="text" placeholder="搜公司 / 岗位 / base / 截止…">
       <label><input type="checkbox" id="hideDExp" checked> 隐藏已截止</label>
       <label><input type="checkbox" id="hideDBank" checked> 🚫 隐藏银行</label>
-      <label><input type="checkbox" id="hideDApplied"> 隐藏与已投重叠</label>
+      <label><input type="checkbox" id="hideDApplied" checked> 隐藏已投公司（含以后新岗）</label>
       <span id="dHiddenWrap" style="display:none;font-size:12px;color:#8a6d3b">
         <a href="javascript:void(0)" id="dHiddenRestore">已隐藏 <b id="dHiddenN">0</b> 条 · 点此恢复</a>
       </span>
@@ -813,6 +813,7 @@ function saveData(){
     dirty = true;
     renderDirty();
     paintCloud();
+    if(window.__refreshPool) window.__refreshPool();
     scheduleCloudPush(2500);
   }catch(e){
     toast("本地保存失败（浏览器存储被禁用？）","err");
@@ -1281,7 +1282,14 @@ showTab(_lastTab);
   const isBank = j => BANK_KW.some(k => dNorm([j.company||"",j.position||"",j.channel||""].join(" ")).includes(k));
   const isApplied = comp => {
     const c = dNorm(comp);
-    return APPLIED.some(a => { const b = dNorm(a); return b && (b.includes(c) || c.includes(b)); });
+    if(!c || c.length < 2) return false;
+    const pool = new Set();
+    APPLIED.forEach(a => { const b = dNorm(a); if(b) pool.add(b); });
+    if(typeof DATA !== "undefined" && Array.isArray(DATA)){
+      DATA.forEach(x => { const b = dNorm(x.company || ""); if(b) pool.add(b); });
+    }
+    for(const b of pool){ if(b.length >= 2 && (b.includes(c) || c.includes(b))) return true; }
+    return false;
   };
 
 
@@ -1333,7 +1341,8 @@ showTab(_lastTab);
   D$("#dk1").textContent = META.kpi.today;
   D$("#dk2").textContent = META.kpi.hot;
   D$("#dk3").textContent = META.kpi.total + "（有效 " + META.kpi.active + "）";
-  D$("#dk4").textContent = META.kpi.applied;
+  function paintAppliedKpi(){ try{ D$("#dk4").textContent = JOBS.filter(j => isApplied(j.company)).length; }catch(e){} }
+  paintAppliedKpi();
   const tabBadge = document.getElementById("tabDailyN");
   if(tabBadge) tabBadge.textContent = "· 池内 " + META.kpi.active;
 
@@ -1375,13 +1384,15 @@ showTab(_lastTab);
         <div class="jc-pos">${dEsc(j.position)}</div>
         <div class="jc-meta"><span class="reg ${REG_CLS[j.region]||"rOT"}">${dEsc(j.region)}</span><span>📍 ${dEsc(j.base||"—")}</span></div>
         <div class="jc-note">${dEsc(j.note)}</div>
-        <div class="jc-foot"><a class="jc-go ${L.kind}" href="${dEsc(L.href)}" target="_blank" rel="noopener" title="${dEsc(L.tip)}" onclick="event.stopPropagation()">${L.label} ↗</a><button class="addbtn" data-ji="${ji}">＋</button><button class="delbtn" data-ji="${ji}" title="从池里移除（可在筛选栏恢复）">✕</button></div>
+        <div class="jc-foot"><a class="jc-go ${L.kind}" href="${dEsc(L.href)}" target="_blank" rel="noopener" title="${dEsc(L.tip)}" onclick="event.stopPropagation()">${L.label} ↗</a><button class="addbtn" data-ji="${ji}">＋</button><button class="delbtn" data-ji="${ji}" title="移除这一条（点筛选栏可恢复）；想让整家公司以后都不再推荐，把它加进投递明细就行">✕</button></div>
       </div>`;
     }).join("") || '<div class="dempty">没有匹配的岗位</div>';
     paintDCart();
+    paintAppliedKpi();
   }
 
   window.__setJobLinks = m => { LINK_MAP = (m && typeof m === "object") ? m : {}; renderDaily(); };
+  window.__refreshPool = () => { renderDaily(); };
 
   /* ---- 从池里移除 / 恢复 ---- */
   const hidKey = j => (j.company || "").trim() + "|" + (j.position || "").trim();
@@ -1663,6 +1674,7 @@ const fmtUpd = s => { const v = String(s||""); const m = v.match(/^(\d{4}-\d{2}-
     $(s).addEventListener("change", render);
   });
   kpis(); render();
+  if(window.__refreshPool) window.__refreshPool();
   buildExamFilter(); renderExams();
   buildBankFilter(); buildBankRegionFilter(); renderBanks();
   const _incoming = readInbox();
@@ -1702,6 +1714,7 @@ const fmtUpd = s => { const v = String(s||""); const m = v.match(/^(\d{4}-\d{2}-
       if(c.updated && /\d{2}:\d{2}/.test(c.updated)) cloudAt = c.updated.slice(11, 16);
       cloudStatus = getToken() ? "saved" : "notoken";
       renderDirty(); paintCloud();
+      if(window.__refreshPool) window.__refreshPool();
       toast("☁️ 已自动同步最新投递数据（" + c.items.length + " 条）");
     }catch(e){ /* 网络抖动忽略 */ }
   }
