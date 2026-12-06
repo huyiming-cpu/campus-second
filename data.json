@@ -1,7 +1,23 @@
 {
  "title": "2027 届校招投递进度跟踪表",
- "updated": "2026-12-06T22:09:33+08:00",
+ "updated": "2026-12-06T22:31:25+08:00",
  "items": [
+  {
+   "rid": "336",
+   "idx": 1,
+   "date": "12.6",
+   "company": "江苏省数据集团",
+   "industry": "",
+   "channel": "网申 jsdg2026.zhaopin.com",
+   "position": "运维工程师",
+   "ptype": "信息化",
+   "priority": "A",
+   "progress": "已投递",
+   "node": "",
+   "deadline": "2026-12-13 18:00 截止",
+   "note": "",
+   "_m": "2026-12-06T14:31:22.187Z"
+  },
   {
    "rid": "335",
    "idx": 1,
