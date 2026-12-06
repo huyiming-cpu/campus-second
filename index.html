@@ -1250,7 +1250,9 @@ $("#ibOk").onclick = ()=>{
   render();
   const extra = [miss ? `${miss} 行没填岗位` : "", dup ? `${dup} 条重复已跳过` : ""].filter(Boolean).join("，");
   toast(`已加入 ${add.length} 条${extra ? `（${extra}）` : ""}`);
-  window.scrollTo({top:0, behavior:"smooth"});
+  /* 从投递池加入的留在投递池原地，不再滚到顶部 */
+  if(!window.__ibFromCart) window.scrollTo({top:0, behavior:"smooth"});
+  window.__ibFromCart = false;
 };
 window.addEventListener("hashchange", ()=>{ const l = readInbox(); if(l.length) openInbox(l); });
 
@@ -1487,6 +1489,7 @@ showTab(_lastTab);
   document.getElementById("dCartGo").addEventListener("click", ()=>{
     if(!CART.length) return;
     fromCart = true;
+    window.__ibFromCart = true;   /* 从投递池发起：确认后不滚顶、不跳 tab，原地停留 */
     openInbox(CART.slice());
   });
   document.getElementById("dCartClear").addEventListener("click", ()=>{
@@ -1498,10 +1501,9 @@ showTab(_lastTab);
     if(!fromCart) return;
     fromCart = false;
     CART = []; saveCart(); paintDCart();
-    showTab("tTrack");   // 加入后自动跳回投递总览，方便看到新加的行
-    window.scrollTo({top:0, behavior:"smooth"});
+    /* 确认加入后留在投递池原地，不自动跳到投递总览、不滚动 */
   });
-  document.getElementById("ibCancel").addEventListener("click", ()=>{ fromCart = false; });
+  document.getElementById("ibCancel").addEventListener("click", ()=>{ fromCart = false; window.__ibFromCart = false; });
 
   ["fDTier","fDRegion"].forEach(id => D$("#"+id).addEventListener("change", renderDaily));
   D$("#dq").addEventListener("input", renderDaily);
