@@ -1,7 +1,39 @@
 {
  "title": "2027 届校招投递进度跟踪表",
- "updated": "2026-12-06T22:37:01+08:00",
+ "updated": "2026-12-06T22:48:24+08:00",
  "items": [
+  {
+   "rid": "338",
+   "idx": 1,
+   "date": "12.6",
+   "company": "仪电智算（上海智能算力科技）",
+   "industry": "",
+   "channel": "",
+   "position": "产品管理",
+   "ptype": "测试",
+   "priority": "A",
+   "progress": "已投递",
+   "node": "",
+   "deadline": "招满即止",
+   "note": "",
+   "_m": "2026-12-06T14:48:21.140Z"
+  },
+  {
+   "rid": "337",
+   "idx": 1,
+   "date": "12.6",
+   "company": "南京华苏科技有限公司",
+   "industry": "",
+   "channel": "官方校招/高校就业网",
+   "position": "AI产品经理",
+   "ptype": "产品",
+   "priority": "A",
+   "progress": "已投递",
+   "node": "",
+   "deadline": "招满即止（滚动）",
+   "note": "",
+   "_m": "2026-12-06T14:41:54.313Z"
+  },
   {
    "rid": "336",
    "idx": 1,
