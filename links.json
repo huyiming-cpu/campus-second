@@ -1,0 +1,637 @@
+{
+ "中信机电": {
+  "url": "http://www.machine.citic.com/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "多益网络": {
+  "url": "https://xz.duoyi.com/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "海外学而思": {
+  "url": "https://job.tal.com/campus/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "中国南水北调集团生态环保有限公司": {
+  "url": "http://www.csnwd.com.cn/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "中国铁路西安局（公告二）": {
+  "url": "https://rczp.china-railway.com.cn/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "中国铁路乌鲁木齐局": {
+  "url": "https://rczp.china-railway.com.cn/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "中国铁路北京局（公告二）": {
+  "url": "https://rczp.china-railway.com.cn/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "中国铁路哈尔滨局": {
+  "url": "https://rczp.china-railway.com.cn/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "中国铁路青藏集团": {
+  "url": "https://rczp.china-railway.com.cn/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "中国银联": {
+  "url": "https://join.unionpay.com/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "SHEIN": {
+  "url": "https://careers.shein.cn/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "一汽丰田": {
+  "url": "https://faw-zhaopin.hotjob.cn/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "三石园科技": {
+  "url": "https://www.triple-stone.cn/join-us/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "上海证券交易所": {
+  "url": "http://www.sse.com.cn/aboutus/recruitment/sse/wanted/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "中国电科36所": {
+  "url": "https://cetc36.zhiye.com/jobs",
+  "kind": "direct",
+  "note": "已核对官方入口"
+ },
+ "人保财险北京市分公司": {
+  "url": "https://picc.zhiye.com/campus",
+  "kind": "direct",
+  "note": "已核对官方入口"
+ },
+ "优益优教育集团": {
+  "url": "https://www.youyiyouedu.com/a/3098",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "传音控股": {
+  "url": "https://transsion.zhiye.com/campus",
+  "kind": "direct",
+  "note": "已核对官方入口"
+ },
+ "剧星传媒": {
+  "url": "https://www.visionstar.cn/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "北方华创": {
+  "url": "https://career.naura.com/campus",
+  "kind": "direct",
+  "note": "已核对官方入口"
+ },
+ "华夏基金": {
+  "url": "https://chinaamc.zhiye.com/alljob",
+  "kind": "direct",
+  "note": "已核对官方入口"
+ },
+ "南方电网各省公司（2027 校招）": {
+  "url": "https://zhaopin.csg.cn/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "叠纸游戏": {
+  "url": "https://career.papegames.com/campus",
+  "kind": "direct",
+  "note": "已核对官方入口"
+ },
+ "字节跳动": {
+  "url": "https://jobs.bytedance.com/campus/position",
+  "kind": "direct",
+  "note": "已核对官方入口"
+ },
+ "延安市事业单位": {
+  "url": "https://www.yanan.gov.cn/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "德勤全球交付中心": {
+  "url": "https://www.deloitte.com/cn/zh/careers/explore-your-fit/students/graduate-program.html",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "德勤全球交付中心（Deloitte GDC）": {
+  "url": "https://www.deloitte.com/cn/zh/careers/explore-your-fit/students/graduate-program.html",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "拼多多集团": {
+  "url": "https://careers.pddglobalhr.com/campus/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "斯凯孚汽车（SKF Vertevo）": {
+  "url": "https://www.liepin.com/campus/project-detail/13872055/",
+  "kind": "direct",
+  "note": "已核对官方入口"
+ },
+ "无锡新东方": {
+  "url": "https://zhaopin.xdf.cn/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "杭州地铁运营有限公司": {
+  "url": "https://www.hzmetro.com/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "松下电子材料（广州）": {
+  "url": "https://app.mokahr.com/campus-recruitment/panasonic/41989",
+  "kind": "direct",
+  "note": "已核对官方入口"
+ },
+ "江西国际公司": {
+  "url": "https://cjic.cn/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "泰林生物": {
+  "url": "https://tailingood.com/join/index/4.html",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "浙江信汇新材料": {
+  "url": "https://www.cenwaymaterials.com/recruit/join-us",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "浙江海港": {
+  "url": "https://zjseaport.zhiye.com/campus",
+  "kind": "direct",
+  "note": "已核对官方入口"
+ },
+ "浙江省海港集团": {
+  "url": "https://zjseaport.zhiye.com/campus",
+  "kind": "direct",
+  "note": "已核对官方入口"
+ },
+ "海尔智家": {
+  "url": "https://maker.haier.net/client/campusmobile/customized",
+  "kind": "direct",
+  "note": "已核对官方入口"
+ },
+ "爱立信": {
+  "url": "https://jobs.ericsson.com/careers",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "百度": {
+  "url": "https://talent.baidu.com/jobs/list?recruitType=GRADUATE",
+  "kind": "direct",
+  "note": "已核对官方入口"
+ },
+ "盒马": {
+  "url": "https://hire.freshippo.com/campus/home?lang=zh",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "迈瑞医疗": {
+  "url": "https://career.mindray.com/campus",
+  "kind": "direct",
+  "note": "已核对官方入口"
+ },
+ "飞利浦珠海工厂": {
+  "url": "https://www.careers.philips.com/student/global/en",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "赛默飞": {
+  "url": "https://jobs.thermofisher.com/cn/zh",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "信达一汽商业保理": {
+  "url": "https://baoli.faf.com.cn/",
+  "kind": "official",
+  "note": "已核对官方入口"
+ },
+ "QUORRA(正奇未来)": {
+  "url": "https://www.quorra.com/?lang=zh-CN",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "中国南水北调集团水网智慧科技有限公司": {
+  "url": "http://www.csnwd.com.cn",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "中国建筑": {
+  "url": "https://www.cscec.com.cn/rlzy_new/rczl/",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "中国数联物流信息有限公司": {
+  "url": "https://www.chinaunidata.com/join-us/campus-recruitment.html",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "中国水务投资集团": {
+  "url": "https://www.chinahho.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "中国科学院空天信息创新研究院": {
+  "url": "https://zhaopin.aircas.ac.cn/index",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "中国诚通控股集团": {
+  "url": "https://www.cctgroup.com.cn/cctgroup/2026-10/14/article_2026101417131125482.html",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "中国长城资产管理股份有限公司": {
+  "url": "https://www.gwamcc.com/JobInfo.aspx?liName=129",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "中星联华科技": {
+  "url": "https://www.sinolink-technologies.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "中科光电": {
+  "url": "https://www.cas-pe.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "中通客车": {
+  "url": "https://www.zhongtong.com/ztkc/slzt/jrwm/index.html",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "云尖信息": {
+  "url": "https://www.cloudnineinfo.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "仁化农商银行": {
+  "url": "http://rhnsyh.com/renhua/",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "佛山市青松科技": {
+  "url": "https://www.chainzone.com.cn/show.php?id=667",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "信捷电气": {
+  "url": "https://xinje.zhiye.com",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "北京市京师(宜宾)律师事务所": {
+  "url": "https://www.jingsh.com/join/",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "北京环卫集团": {
+  "url": "https://www.besg-bee.com/list_about_jobe.html",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "医渡科技": {
+  "url": "https://www.yidutech.com/",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "华友钴业": {
+  "url": "https://www.huayou.com/join-us/talent-development",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "华立科技": {
+  "url": "http://www.holleymeter.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "华鲲振宇": {
+  "url": "https://www.schkzy.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "博乐科技": {
+  "url": "https://bolegames.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "博众精工": {
+  "url": "https://www.bozhon.com/about/join",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "友旺电子": {
+  "url": "https://www.youwang.com.cn",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "四川数据集团": {
+  "url": "https://www.sc-datagroup.com/about-us/jobs",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "圆方人力集团": {
+  "url": "https://www.yuanfangrenli.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "天岳先进": {
+  "url": "https://www.sicc.cc/yjjob.html",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "安图生物": {
+  "url": "https://www.autobio.com.cn",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "宝宝巴士": {
+  "url": "https://www.babybus.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "富泽人寿": {
+  "url": "https://www.fzlife.com/views/joinJk/joinJkXy.html",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "巨化集团": {
+  "url": "https://jhgf.company.lookchem.cn",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "广州汉腾生物": {
+  "url": "https://www.cantonbio.com/join/",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "广西国宏经济发展集团": {
+  "url": "https://www.gxghjt.com/human-resource/talent-recruitment",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "康尼机电": {
+  "url": "https://www.kn-nanjing.com/joinus",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "思特奇": {
+  "url": "https://www.si-tech.com.cn",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "恒诚信": {
+  "url": "https://www.hcxjt.com/Ne_index_gci_74.html",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "成方金融科技有限公司": {
+  "url": "https://www.cfid.cn/cfjxx/rczp/xyzp/index.shtml",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "成都欢乐谷": {
+  "url": "https://cd.happyvalley.cn/recruit.aspx?t=44",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "收钱吧": {
+  "url": "https://shouqianba.zhiye.com/Social/jobs?activityGuid=518c05a4-ef35-4be5-bf64-869a09281fea&amp;ActivityJumpPage=PortalPage",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "新兴际华集团": {
+  "url": "http://www.xxcig.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "新华教育集团": {
+  "url": "http://www.xhe.cn/front/recruit/3",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "新大正": {
+  "url": "https://www.dzwy.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "是石科技": {
+  "url": "https://www.meta-stone.com/join-us",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "杭州地铁科技有限公司": {
+  "url": "https://www.hzmetro.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "杭州锦江集团": {
+  "url": "http://www.jinjiang-group.com/news/list.php?catid=20",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "极洞科技": {
+  "url": "https://hopoai.com/cn/",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "欢乐谷公司": {
+  "url": "https://bj.happyvalley.cn/about/recruit.shtml",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "欢乐谷（华侨城集团）": {
+  "url": "https://www.happyvalley.cn",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "汕头超声印制板公司": {
+  "url": "https://www.cctc-pcb.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "江苏新泉汽车饰件": {
+  "url": "https://xinquan.cn/hr?section=join",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "江苏新能": {
+  "url": "http://www.xnddfm.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "江苏长江商业银行": {
+  "url": "https://cjccb.zhiye.com/",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "泰康之家": {
+  "url": "https://www.taikangzhijia.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "洲明科技": {
+  "url": "https://unilumin.zhiye.com/",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "浙江省担保集团": {
+  "url": "https://www.zjsdbjt.com/reccampportal/campus-recruitment",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "浙江省机电集团": {
+  "url": "https://srm.zjmegroup.cn/zjimee-pbm2/index.html",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "深圳市小智物联网": {
+  "url": "https://www.xiaotangyun.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "深圳格芯集成电路装备": {
+  "url": "https://grandtec-ic.com/join",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "矿冶集团": {
+  "url": "https://www.bgrimm.com/rlzy/rczc/index.htm",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "神农集团": {
+  "url": "https://www.ynsnjt.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "神州租车": {
+  "url": "https://www.zuche.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "科锐国际": {
+  "url": "https://www.careerintlinc.com/campusrecruitment.html",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "科锐国际（IT 专场）": {
+  "url": "https://www.careerintlinc.com/campusrecruitment.html",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "第一创业证券": {
+  "url": "https://www.firstcapital.com.cn",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "精智达": {
+  "url": "https://www.seichitech.com/career/",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "经济参考报社": {
+  "url": "https://www.jjckb.cn/20261203/a920224c0a7e48f9bf0d4d37c1e1c9f8/c.html",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "绿源集团": {
+  "url": "https://luyuan.zhiye.com/",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "苏纳": {
+  "url": "https://suna-opto.zhiye.com/campus/jobs",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "莉莉丝游戏": {
+  "url": "https://www.lilith.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "融通基金": {
+  "url": "https://www.rtfund.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "迈大食品": {
+  "url": "http://www.mayora-sh.com/join.html",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "金控数据": {
+  "url": "https://kingtroldata.com/careers/",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "铜陵有色集团": {
+  "url": "http://www.tnmg.com.cn/information/info_rlzy.aspx?classid=417&classname=%e4%ba%ba%e6%89%8d%e6%88%98%e7%95%a5",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "阳光保险": {
+  "url": "https://www.sinosig.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "隆鑫通用": {
+  "url": "https://www.loncinindustries.com/join",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "高泰昊能": {
+  "url": "https://www.qualtech.com.cn/zh/careers",
+  "kind": "official",
+  "note": "官网招聘页 · 自动核对"
+ },
+ "中兴微电子": {
+  "url": "https://www.sanechips.com.cn",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "南方投资集团": {
+  "url": "https://www.gznftz.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "合景悠活集团": {
+  "url": "https://kwgliving.m.zhiye.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "广东省建筑设计研究院集团": {
+  "url": "https://www.gdadri.com",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "心田花开": {
+  "url": "https://www.xintianhuakai.cn",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ },
+ "杭州市交通规划设计研究院": {
+  "url": "https://tb.hangzhou.gov.cn",
+  "kind": "official",
+  "note": "公司官网 · 自动核对"
+ }
+}
