@@ -1,6 +1,6 @@
 {
  "title": "2027 届校招投递进度跟踪表",
- "updated": "2026-12-07T19:30:05+08:00",
+ "updated": "2026-12-07T19:32:28+08:00",
  "items": [
   {
    "rid": "343",
@@ -9,14 +9,30 @@
    "company": "中国水务集团",
    "industry": "",
    "channel": "企业官网",
-   "position": "淮南·凤台县",
+   "position": "信息化管理专员淮南·凤台县",
    "ptype": "",
    "priority": "B",
    "progress": "已投递",
    "node": "",
    "deadline": "",
    "note": "",
-   "_m": "2026-12-07T11:30:02.641Z"
+   "_m": "2026-12-07T11:30:12.652Z"
+  },
+  {
+   "rid": "244",
+   "idx": 68,
+   "date": "11.28",
+   "company": "",
+   "industry": "",
+   "channel": "企业官网",
+   "position": "",
+   "ptype": "",
+   "priority": "B",
+   "progress": "已投递",
+   "node": "",
+   "deadline": "",
+   "note": "",
+   "_m": "2026-11-28T12:49:40.853Z"
   },
   {
    "rid": "342",
