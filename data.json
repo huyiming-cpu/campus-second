@@ -1,7 +1,23 @@
 {
  "title": "2027 届校招投递进度跟踪表",
- "updated": "2026-12-07T19:34:30+08:00",
+ "updated": "2026-12-07T19:46:43+08:00",
  "items": [
+  {
+   "rid": "344",
+   "idx": 1,
+   "date": "12.7",
+   "company": "",
+   "industry": "",
+   "channel": "企业官网",
+   "position": "",
+   "ptype": "",
+   "priority": "B",
+   "progress": "已投递",
+   "node": "",
+   "deadline": "",
+   "note": "",
+   "_m": "2026-12-07T11:46:40.430Z"
+  },
   {
    "rid": "343",
    "idx": 1,
@@ -9,14 +25,14 @@
    "company": "中国水务",
    "industry": "",
    "channel": "企业官网",
-   "position": "信息化管理专员-淮南\n数字化管理员-滨州",
+   "position": "信息化管理专员-淮南\n数字化管理员-滨州\n数字化专员-昌吉",
    "ptype": "",
    "priority": "B",
    "progress": "已投递",
    "node": "",
    "deadline": "",
    "note": "",
-   "_m": "2026-12-07T11:34:27.845Z"
+   "_m": "2026-12-07T11:46:38.946Z"
   },
   {
    "rid": "342",
