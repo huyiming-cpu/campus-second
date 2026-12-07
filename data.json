@@ -1,7 +1,23 @@
 {
  "title": "2027 届校招投递进度跟踪表",
- "updated": "2026-12-07T14:16:03+08:00",
+ "updated": "2026-12-07T14:40:46+08:00",
  "items": [
+  {
+   "rid": "342",
+   "idx": 1,
+   "date": "12.7",
+   "company": "乌鲁木齐铁路局",
+   "industry": "",
+   "channel": "企业官网",
+   "position": "",
+   "ptype": "",
+   "priority": "B",
+   "progress": "已投递",
+   "node": "",
+   "deadline": "",
+   "note": "",
+   "_m": "2026-12-07T06:40:44.036Z"
+  },
   {
    "rid": "341",
    "idx": 1,
