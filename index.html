@@ -1651,7 +1651,17 @@ const fmtUpd = s => { const v = String(s||""); const m = v.match(/^(\d{4}-\d{2}-
   paintCloud();
   try{
     const c = await fetchCloudData();
-    if(c && c.items && c.items.length){ base = c.items; baseUpd = c.updated || baseUpd; cloudOK = true; }
+    // 防回滚：线上条数明显少于内置全量数据（ORIGIN），说明线上是旧版本，不用它覆盖
+    const fsaved = readSaved();
+    const localCount = (fsaved && fsaved.items && fsaved.items.length) || 0;
+    if(c && c.items && c.items.length){
+      if(c.items.length + 10 < Math.max(localCount, ORIGIN.length)){
+        cloudOK = true;   // 已连上并读取成功，只是判定线上为旧版本不采用
+        console.warn("[cloud] 线上数据疑似旧版本（" + c.items.length + " 条），本次不采用，稍后由本机修复");
+      }else{
+        base = c.items; baseUpd = c.updated || baseUpd; cloudOK = true;
+      }
+    }
     if(c && Array.isArray(c.hidden) && c.hidden.length) cloudHidden = c.hidden;
   }catch(e){ console.warn("[cloud] 读取 data.json 失败，使用内置数据", e); }
 
@@ -1708,6 +1718,11 @@ const fmtUpd = s => { const v = String(s||""); const m = v.match(/^(\d{4}-\d{2}-
       if(!c || !c.items || !c.items.length) return;
       const stamp = c.items.length + "@" + (c.updated || "");
       if(stamp === SRC_STAMP) return;
+      // 防回滚：线上条数明显少于本机（例如旧的 365 覆盖了 397），判定为错误回退，拒绝采用
+      if(c.items.length + 10 < DATA.length && !dirty){
+        if(getToken()){ toast("检测到线上数据回退（" + c.items.length + "<" + DATA.length + "），已保护本机数据并尝试修复线上", "warn"); scheduleCloudPush(1200); }
+        return;
+      }
       if(dirty){                       // 本机有未同步改动：推上去，别被覆盖
         if(getToken()) scheduleCloudPush(1200);
         return;
